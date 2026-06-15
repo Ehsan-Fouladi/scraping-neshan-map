@@ -4,15 +4,18 @@ import { PlaceData } from './dto/map.dto';
 
 @Injectable()
 export class AppService implements OnModuleInit, OnModuleDestroy {
-    private browser: puppeteer.Browser;
+    private browser!: puppeteer.Browser;
 
+    // config puppeteer launcher 
     async onModuleInit() {
+        // launch in shell
         // this.browser = await puppeteer.launch({
         //     headless: "shell",
         //     executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
         //     args: ['--no-sandbox', '--disable-setuid-sandbox']
         // });
 
+        // launch development in chrome
         this.browser = await puppeteer.launch({
             headless: false,
             executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -31,9 +34,9 @@ export class AppService implements OnModuleInit, OnModuleDestroy {
         const searchInputSelector = 'input[type="search"]';
 
         try {
-            await page.waitForSelector(searchInputSelector, { timeout: 1000 });
+            await page.waitForSelector(searchInputSelector, { timeout: 4000 });
 
-            await page.type(searchInputSelector, search, { delay: 100 });
+            await page.type(searchInputSelector, search, { delay: 400 });
 
             await page.keyboard.press('Enter');
 
@@ -104,7 +107,7 @@ export class AppService implements OnModuleInit, OnModuleDestroy {
                         await new Promise(r => setTimeout(r, 1000));
                     }
                 }
-            } catch (error) {
+            } catch (error: any) {
                 console.log("Phone extract error for index", i, ":", error.message);
             }
 
@@ -116,5 +119,4 @@ export class AppService implements OnModuleInit, OnModuleDestroy {
             data: result
         };
     }
-
 }
